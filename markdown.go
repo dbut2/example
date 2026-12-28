@@ -2,7 +2,6 @@ package example
 
 import (
 	"fmt"
-	"regexp"
 	"strings"
 )
 
@@ -42,10 +41,9 @@ func parseMarkdown(m string) [][]string {
 }
 
 func splitRow(row string) []string {
-	re := regexp.MustCompile(`(^|[^\\])(\|)`)
-	split := re.Split(row, -1)
+	split := strings.Split(strings.ReplaceAll(row, `\|`, "\x00"), "|")
 	for i, cell := range split {
-		cell = strings.ReplaceAll(cell, `\|`, `|`)
+		cell = strings.ReplaceAll(cell, "\x00", "|")
 		cell = strings.TrimSpace(cell)
 		split[i] = cell
 	}
